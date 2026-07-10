@@ -2,6 +2,4 @@
 .venv/
 __pycache__/
 *.pyc
-results/raw/
-results/processed/
 .ipynb_checkpoints/
