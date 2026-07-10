@@ -1,0 +1,16 @@
+transformers
+torch
+accelerate
+modelscope
+langchain
+langchain-core
+langchain-community
+langchain-huggingface
+langchain-groq
+langgraph
+python-dotenv
+pyyaml
+pandas
+pyarrow
+bambi
+pytest

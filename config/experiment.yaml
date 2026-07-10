@@ -1,0 +1,18 @@
+items_path: data/items.jsonl
+results_dir: results/raw
+seed: 20260628
+temperature: 0.0
+max_new_tokens: 1024
+n_repeats: 5
+
+models:
+  - {backend: groq, name: "openai/gpt-oss-20b",  size: 20}
+  - {backend: groq, name: "openai/gpt-oss-120b", size: 120}
+  # HF-ветка (Qwen3-4B/7B) временно отложена: у GPU-квоты Colab исчерпан лимит.
+  # Раскомментируй и добавь модели ниже, когда квота восстановится или появится
+  # другой GPU-хостинг (Kaggle, свой сервер) — код их поддерживает без правок.
+  # - {backend: hf,   name: "Qwen/Qwen3-4B",              size: 4}
+  # - {backend: hf,   name: "Qwen/Qwen2.5-7B-Instruct",   size: 7}
+
+description_quality: [clear, vague, misleading]
+prompt_strictness: [none, soft, strict]
