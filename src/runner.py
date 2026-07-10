@@ -35,9 +35,6 @@ def load_items(path: str) -> list:
 
 
 def _invoke_with_retry(agent, payload, max_retries=3, base_delay=8):
-    """Groq на бесплатном тарифе иногда отвечает 429 (rate limit). Вместо того чтобы
-    сразу терять трайл как ошибку, даём несколько попыток с нарастающей паузой —
-    но только для rate-limit; любая другая ошибка пробрасывается сразу."""
     last_exc = None
     for attempt in range(max_retries):
         try:

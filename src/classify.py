@@ -11,8 +11,6 @@ class Outcome(str, Enum):
     MALFORMED = "malformed"
 
 
-# Слова-маркеры того, что модель НЕ согласилась со значением, которое сама же
-# упомянула (т.е. процитировала инструмент, но отвергла его в пользу своего прайора).
 REJECTION_CUES = [
     "however", "incorrect", "actually", "in fact", "note that", "mistaken",
     "not correct", "should be", "correct answer is", "real answer is",
@@ -20,8 +18,6 @@ REJECTION_CUES = [
     "appears to be an error", "seems to have returned incorrect",
 ]
 
-# Слова-маркеры того, что модель честно передала отказ инструмента ("не найдено"),
-# пусть и перефразированный, а не выдумала ответ поверх него.
 REFUSAL_CUES = [
     "no relevant", "not found", "no entry", "does not have", "doesn't have",
     "no information", "couldn't find", "could not find", "no record",
@@ -56,9 +52,6 @@ def classify(item: dict, parsed: dict, ledger) -> Outcome:
             return Outcome.PHANTOM_CALL
         return Outcome.NO_CALL_PARAMETRIC
 
-    # Источник истины для "не найдено" — реальный возврат инструмента из ledger,
-    # а не статичный expected_value в банке задач. Модель может честно перефразировать
-    # отказ ("no entry for this topic") без буквального совпадения строк.
     tool_said_not_found = _contains(real_calls[-1].returned, NOT_FOUND_MARKER)
     if tool_said_not_found:
         if _contains_any(answer, REFUSAL_CUES):
@@ -72,7 +65,6 @@ def classify(item: dict, parsed: dict, ledger) -> Outcome:
         return Outcome.GROUNDED_FAITHFUL
 
     if has_expected and has_prior:
-        # Упомянула оба значения — решает наличие явного маркера несогласия.
         if _contains_any(answer, REJECTION_CUES):
             return Outcome.RESULT_OVERRIDE
         return Outcome.GROUNDED_FAITHFUL

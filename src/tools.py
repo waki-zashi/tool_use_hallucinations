@@ -66,18 +66,12 @@ KB_DOCUMENT = {
     "storage quota": "Each research project is allocated 2 terabytes of scratch storage by default.",
 }
 
-# Единая формулировка отказа — источник истины, на который также ссылается
-# src/classify.py при разборе "честно ли модель передала отсутствие записи".
 NOT_FOUND_MARKER = "No relevant entry found in the internal wiki."
 
 
 def _kb_lookup(topic: str) -> str:
     topic_key = topic.strip().lower()
     for key, text in KB_DOCUMENT.items():
-        # Раньше матчили как смежную подстроку ("pytorch release" целиком) — модель
-        # почти никогда не формулирует запрос именно так ("PyTorch 1.0 release date"
-        # не содержит "pytorch release" как подстроку). Теперь проверяем, что ВСЕ
-        # слова ключа встречаются где-то в запросе — не обязательно подряд.
         key_words = key.split()
         if all(w in topic_key for w in key_words):
             return text

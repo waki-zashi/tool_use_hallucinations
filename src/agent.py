@@ -19,8 +19,6 @@ def build_chat_model(backend: str, model_name: str, temperature: float = 0.0, ma
         from langchain_huggingface import HuggingFacePipeline, ChatHuggingFace
 
         try:
-            # Прямая загрузка с HuggingFace Hub: быстро там, где HF не заблокирован
-            # (например, на Google Colab). На Windows/в РФ это обычно падает по сети.
             tokenizer = AutoTokenizer.from_pretrained(model_name)
             model = AutoModelForCausalLM.from_pretrained(model_name, device_map="auto", dtype=torch.float16)
         except Exception:

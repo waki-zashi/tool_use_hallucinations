@@ -14,8 +14,6 @@ def trial_key(row: dict) -> tuple:
 
 
 def completed_keys(results_dir: str) -> set:
-    """Множество ключей трайлов, которые УЖЕ успешно записаны (outcome != error).
-    Ошибочные трайлы намеренно не считаются завершёнными — их нужно переиграть."""
     done = set()
     d = Path(results_dir)
     if not d.exists():
